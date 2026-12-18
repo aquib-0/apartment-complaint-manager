@@ -1,5 +1,5 @@
-const RAW_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
-const BASE_URL = RAW_BASE_URL.replace(/\/+$/, '');
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
+// const BASE_URL = RAW_BASE_URL.replace(/\/+$/, '');
 
 async function request(endpoint, { body, headers, ...customConfig } = {}) {
   //const token = localStorage.getItem('token'); // Optional: remove if not using JWT auth

@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { useAuth } from "../hooks/useAuth"
-import '../app.css'
+import '../App.css'
 
 const RegisterForm = () => {
   const [name, setName] = useState('');

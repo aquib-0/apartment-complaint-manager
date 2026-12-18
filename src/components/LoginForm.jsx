@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom"
 import { useAuth } from "../hooks/useAuth"
 import {GoogleLogin} from '@react-oauth/google'
 import { api } from "../api/apiClient"
-import '../app.css'
+import '../App.css'
 
 const LoginForm = () => {
   const [email, setEmail] = useState('');

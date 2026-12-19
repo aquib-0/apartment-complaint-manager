@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from './hooks/useAuth';
+import { useNavbar } from './hooks/useNavbar';
 import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
 import Unauthorized from './components/Unauthorized';
@@ -16,8 +17,12 @@ import NewRequest from './pages/customer/NewRequest';
 //Admin pages
 import AdminDashboard from './pages/admin/AdminDashboard';
 
+//icons
+import { RxHamburgerMenu } from "react-icons/rx";
+
 function App() {
   const {user} = useAuth();
+  const {isOpen, setIsOpen} = useNavbar();
   return (
     <>
       {/* <Navbar /> */}
@@ -26,6 +31,7 @@ function App() {
           user !=null? (
           <>
           <Navbar />
+          <button onClick={()=>{setIsOpen(!isOpen)}} className="absolute top-2 left-4 z-20"><RxHamburgerMenu size={24} className={`${isOpen? 'text-white' : 'text-(--text)'}`} /></button>
           <Routes>
             {/* Public Routes */}
             <Route path="/" element={<Home />} />

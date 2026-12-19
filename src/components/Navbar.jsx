@@ -1,20 +1,22 @@
-import { useAuth } from "../hooks/useAuth"
+import { useAuth } from "../hooks/useAuth";
+import { useNavbar } from "../hooks/useNavbar";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
-import { RxHamburgerMenu } from "react-icons/rx";
+// import { useState } from "react";
+// import { RxHamburgerMenu } from "react-icons/rx";
 import { LuLayoutDashboard } from "react-icons/lu";
 import { IoIosHelpCircleOutline } from "react-icons/io";
 import { IoMdContact } from "react-icons/io";
 import { IoLogOutOutline } from "react-icons/io5";
 
 const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(true);
+  const {isOpen} = useNavbar();
+  // const [isOpen, setIsOpen] = useState(true);
   const {logout} = useAuth();
   const navigate = useNavigate();
   return (
     // isOpen? 
-    (<div className={`${isOpen? 'scale-r-full' : '-scale-r-5'} h-full flex flex-col justify-start items-center gap-y-4 p-4 md:p-4 rounded-xl bg-(--primary) md:relative absolute md:left-0 z-20`}>
-      <button onClick={()=>{setIsOpen(!isOpen)}} className="absolute top-2 left-4 z-20"><RxHamburgerMenu size={24} className="text-white" /></button>
+    (<div className={`${isOpen? 'translate-x-0 md:translate-0 md:scale-r-full' : '-translate-x-full md:translate-0 md:-scale-r-5'} h-full flex flex-col justify-start items-center gap-y-4 p-4 md:p-4 rounded-xl bg-(--primary) md:relative absolute left-0 z-20`}>
+      {/* <button onClick={()=>{setIsOpen(!isOpen)}} className="absolute top-2 left-4 z-20"><RxHamburgerMenu size={24} className="text-white" /></button> */}
       {
         isOpen && (<h3 className="text-(--bg) text-lg font-bold mt-8">Easterlia Co. Housing Society</h3>)
       }

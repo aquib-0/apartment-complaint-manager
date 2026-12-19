@@ -3,7 +3,7 @@ import PieLabelColorsExample from "../../components/PieLabelColorsExample"
 
 const AdminDashboard = () => {
   return (
-    <div className="flex flex-1 flex-col justify-start items-center gap-y-2 bg-(--bg) p-4 overflow-y-scroll">
+    <div className="flex flex-1 flex-col justify-start items-center gap-y-2 bg-(--bg) px-4 py-8 overflow-y-scroll">
       <div className="w-full flex justify-start items-center bg-white p-2 rounded-2xl">
         <h2>Work Summary</h2>
       </div>

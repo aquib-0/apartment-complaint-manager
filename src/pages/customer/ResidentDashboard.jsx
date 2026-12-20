@@ -8,10 +8,11 @@ import { useAuth } from "../../hooks/useAuth";
 const ResidentDashboard = () => {
   const navigate = useNavigate();
   const {user} = useAuth();
-  const submittedBy = user._id;
+  const submittedBy = user.id;
   const [myComplaints, setMyComplaints] = useState([]);
   useEffect(()=>{
     async function fetchMyComplaints(){
+    // console.log("SubmittedBy: ", submittedBy);
     const data = await api.post('/complaint/user', {submittedBy});
     console.log("Complaints recieved: ", data.complaints);
     setMyComplaints(data.complaints);

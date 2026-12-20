@@ -9,7 +9,7 @@ const LoginForm = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
-  const { login, setUser } = useAuth();
+  const { login, setUser, loading } = useAuth();
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -63,7 +63,7 @@ const LoginForm = () => {
         </div>
         <div className="flex flex-col">
           <a className="underline text-[16px] text-(--primary)" href="#">Forgot password?</a>
-          <button className="px-3 py-2 rounded-lg bg-(--primary) text-white" type="submit">Sign In</button>
+          <button className="px-3 py-2 rounded-lg bg-(--primary) text-white" type="submit">{loading? 'loading...':'Sign In'}</button>
         </div>
       </form>
       <p className="text-(--text-h) self-center">Don't have an account? <a className="text-[16px] text-white md:text-(--primary)" href="/register">Register here</a></p>

@@ -1,21 +1,19 @@
 import { useNavigate } from "react-router-dom";
 import NumberCard from "../../components/NumberCard";
 import ComplaintCard from "../../components/ComplaintCard";
-import { useState, useEffect } from "react";
-import { api } from "../../api/apiClient";
+import { useEffect } from "react";
 import { useAuth } from "../../hooks/useAuth";
+import { useComplaint } from "../../hooks/useComplaint";
 
 const ResidentDashboard = () => {
   const navigate = useNavigate();
   const {user} = useAuth();
   const submittedBy = user.id;
-  const [myComplaints, setMyComplaints] = useState([]);
+  const {myComplaints, loading, getMyComplaints} = useComplaint();
   useEffect(()=>{
     async function fetchMyComplaints(){
-    // console.log("SubmittedBy: ", submittedBy);
-    const data = await api.post('/complaint/user', {submittedBy});
-    console.log("Complaints recieved: ", data.complaints);
-    setMyComplaints(data.complaints);
+    await getMyComplaints(submittedBy);
+    // console.log("Complaints recieved: ", myComplaints);
     };
     fetchMyComplaints();
   }, []);
@@ -66,7 +64,9 @@ const ResidentDashboard = () => {
             })
             ):(
               <div className="w-full h-[10vh] flex justify-center items-center">
-                <h3>You have no open requests</h3>
+                {
+                  loading? (<h3>Loading your complaints...</h3>):(<h3>You have no open requests</h3>)
+                }
               </div>
             )
           }

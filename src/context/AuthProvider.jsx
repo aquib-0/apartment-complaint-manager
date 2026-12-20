@@ -29,20 +29,24 @@ export function AuthProvider({ children }) {
   }, []);
 
   const login = async (email, password) => {
+    setLoading(true);
     const data = await api.post('/auth/login', { email, password });
     localStorage.setItem('token', data.token);
     setUser(data.user);
+    setLoading(false);
     // console.log("authProvider user data: ", data.user);
     return data.user;
   };
 
   const googleLogin = async(credentialResponse)=>{
     try{
+      setLoading(true);
       const data = await api.post('/auth/google', {credential: credentialResponse.credential});
 
       // Store token & update auth context just like your normal login
       localStorage.setItem('token', data.token);
       console.log('Logged in user:', data.user);
+      setLoading(false);
       // e.g., navigate('/dashboard');
     } catch(error){
       console.error('Google login failed', error.message);
@@ -50,9 +54,11 @@ export function AuthProvider({ children }) {
   }
 
   const register = async (name, email, phone, password, address) => {
+    setLoading(true);
     const data = await api.post('/auth/register', { name, email, phone, password, address });
     localStorage.setItem('token', data.token);
     setUser(data.user);
+    setLoading(false);
     return data.user;
   };
 

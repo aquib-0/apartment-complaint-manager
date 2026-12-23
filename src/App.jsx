@@ -26,7 +26,7 @@ function App() {
   return (
     <>
       {/* <Navbar /> */}
-      <main className='w-screen h-screen flex'>
+      <main className='w-screen h-screen flex overflow-x-hidden'>
         {
           user !=null? (
           <>

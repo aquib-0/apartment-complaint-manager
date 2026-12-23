@@ -15,7 +15,7 @@ const Navbar = () => {
   const navigate = useNavigate();
   return (
     // isOpen? 
-    (<div className={`${isOpen? 'translate-x-0 md:translate-0 md:scale-r-full' : '-translate-x-full md:translate-0 md:-scale-r-5'} h-full flex flex-col justify-start items-center gap-y-4 p-4 md:p-4 rounded-xl bg-(--primary) md:relative absolute left-0 z-20`}>
+    (<div className={`transition-[transform, width] duration-200 ease-in-out md:translate-none ${isOpen? 'translate-x-0 md:w-[280px]' : '-translate-x-full md:w-[60px]'} h-full flex flex-col justify-start items-center gap-y-4 p-4 md:p-4 rounded-xl bg-(--primary) md:relative absolute left-0 z-20`}>
       {/* <button onClick={()=>{setIsOpen(!isOpen)}} className="absolute top-2 left-4 z-20"><RxHamburgerMenu size={24} className="text-white" /></button> */}
       {
         isOpen && (<h3 className="text-(--bg) text-lg font-bold mt-8">Easterlia Co. Housing Society</h3>)

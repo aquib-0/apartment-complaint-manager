@@ -42,61 +42,61 @@ const ComplaintForm = () => {
             <div className="flex flex-col">
                 <label htmlFor="category" className="font-bold">Category</label>
                 <div className="flex gap-2 py-2 flex-wrap">
-                    <div className="relative flex items-center justify-center">
-                        <input type="radio" name="category" value='Electrical' class="appearance-none w-20 h-20 rounded-lg border-2 border-(--bg) checked:border-yellow-300 checked:bg-yellow-100 transition-all cursor-pointer" onChange={(e)=> setCategory(e.target.value)} />
-                        <div className="flex flex-col absolute justify-center items-center gap-y-2">
-                            <IoBulbOutline class="pointer-events-none" size={32} />
+                    <label className="relative flex items-center justify-center hover:cursor-pointer select-none w-20 h-20">
+                        <input type="radio" name="category" value='Electrical' className="appearance-none w-full h-full rounded-lg border-2 border-(--bg) checked:border-yellow-300 checked:bg-yellow-100 transition-all cursor-pointer" onChange={(e)=> setCategory(e.target.value)} />
+                        <div className="pointer-events-none flex flex-col absolute inset-0 justify-center items-center gap-y-2">
+                            <IoBulbOutline size={32} />
                             <h3 className="text-xs">Electrical</h3>
                         </div>
-                    </div>
+                    </label>
 
-                    <div className="relative flex items-center justify-center">
-                        <input type="radio" name="category" value='Plumbing' class="appearance-none w-20 h-20 rounded-lg border-2 border-(--bg) checked:border-yellow-300 checked:bg-yellow-100 transition-all cursor-pointer" onChange={(e)=> setCategory(e.target.value)} />
+                    <label className="relative flex items-center justify-center cursor-pointer select-none w-20 h-20">
+                        <input type="radio" name="category" value='Plumbing' class="appearance-none w-full h-full rounded-lg border-2 border-(--bg) checked:border-yellow-300 checked:bg-yellow-100 transition-all cursor-pointer" onChange={(e)=> setCategory(e.target.value)} />
                         <div className="flex flex-col absolute justify-center items-center gap-y-2">
                             <FaShower class="pointer-events-none" size={32} />
                             <h3 className="text-xs">Plumbing</h3>
                         </div>
-                    </div>
+                    </label>
                     
-                    <div className="relative flex items-center justify-center">
-                        <input type="radio" name="category" value='AC' class="appearance-none w-20 h-20 rounded-lg border-2 border-(--bg) checked:border-yellow-300 checked:bg-yellow-100 transition-all cursor-pointer" onChange={(e)=> setCategory(e.target.value)} />
+                    <label className="relative flex items-center justify-center cursor-pointer select-none w-20 h-20">
+                        <input type="radio" name="category" value='AC' class="appearance-none w-full h-full rounded-lg border-2 border-(--bg) checked:border-yellow-300 checked:bg-yellow-100 transition-all cursor-pointer" onChange={(e)=> setCategory(e.target.value)} />
                         <div className="flex flex-col absolute justify-center items-center gap-y-2">
                             <TbAirConditioning class="pointer-events-none" size={32} />
                             <h3 className="text-xs">A/C</h3>
                         </div>
-                    </div>
+                    </label>
 
-                    <div className="relative flex items-center justify-center">
-                        <input type="radio" name="category" value='Heat' class="appearance-none w-20 h-20 rounded-lg border-2 border-(--bg) checked:border-yellow-300 checked:bg-yellow-100 transition-all cursor-pointer" onChange={(e)=> setCategory(e.target.value)} />
+                    <label className="relative flex items-center justify-center cursor-pointer w-20 h-20">
+                        <input type="radio" name="category" value='Heat' class="appearance-none w-full h-full rounded-lg border-2 border-(--bg) checked:border-yellow-300 checked:bg-yellow-100 transition-all cursor-pointer" onChange={(e)=> setCategory(e.target.value)} />
                         <div className="flex flex-col absolute justify-center items-center gap-y-2">
                             <FaFire class="pointer-events-none" size={32} />
                             <h3 className="text-xs">Heat</h3>
                         </div>
-                    </div>
+                    </label>
 
-                    <div className="relative flex items-center justify-center">
-                        <input type="radio" name="category" value='Kitchen' class="appearance-none w-20 h-20 rounded-lg border-2 border-(--bg) checked:border-yellow-300 checked:bg-yellow-100 transition-all cursor-pointer" onChange={(e)=> setCategory(e.target.value)} />
+                    <label className="relative flex items-center justify-center cursor-pointer w-20 h-20">
+                        <input type="radio" name="category" value='Kitchen' class="appearance-none w-full h-full rounded-lg border-2 border-(--bg) checked:border-yellow-300 checked:bg-yellow-100 transition-all cursor-pointer" onChange={(e)=> setCategory(e.target.value)} />
                         <div className="flex flex-col absolute justify-center items-center gap-y-2">
                             <PiCoffee class="pointer-events-none" size={32} />
                             <h3 className="text-xs">Kitchen</h3>
                         </div>
-                    </div>
+                    </label>
                     
-                    <div className="relative flex items-center justify-center">
-                        <input type="radio" name="category" value='Appliance' class="appearance-none w-20 h-20 rounded-lg border-2 border-(--bg) checked:border-yellow-300 checked:bg-yellow-100 transition-all cursor-pointer" onChange={(e)=> setCategory(e.target.value)} />
+                    <label className="relative flex items-center justify-center cursor-pointer w-20 h-20">
+                        <input type="radio" name="category" value='Appliance' class="appearance-none w-full h-full rounded-lg border-2 border-(--bg) checked:border-yellow-300 checked:bg-yellow-100 transition-all cursor-pointer" onChange={(e)=> setCategory(e.target.value)} />
                         <div className="flex flex-col absolute justify-center items-center gap-y-2">
                             <LuWashingMachine class="pointer-events-none" size={32} />
                             <h3 className="text-xs">Appliance</h3>
                         </div>
-                    </div>
+                    </label>
                     
-                    <div className="relative flex items-center justify-center">
-                        <input type="radio" name="category" value='Other' class="appearance-none w-20 h-20 rounded-lg border-2 border-(--bg) checked:border-yellow-300 checked:bg-yellow-100 transition-all hover:cursor-pointer" onChange={(e)=> setCategory(e.target.value)} />
+                    <label className="relative flex items-center justify-center cursor-pointer w-20 h-20">
+                        <input type="radio" name="category" value='Other' class="appearance-none w-full h-full rounded-lg border-2 border-(--bg) checked:border-yellow-300 checked:bg-yellow-100 transition-all cursor-pointer" onChange={(e)=> setCategory(e.target.value)} />
                         <div className="flex flex-col absolute justify-center items-center gap-y-2">
                             <CiMenuKebab class="pointer-events-none" size={32} />
                             <h3 className="text-xs">Other</h3>
                         </div>
-                    </div>
+                    </label>
                 </div>
             </div>
             <div className="flex flex-col sm:flex-row fixed bottom-10 right-10 gap-y-2 gap-x-2">

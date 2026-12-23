@@ -17,6 +17,38 @@ const ResidentDashboard = () => {
     };
     fetchMyComplaints();
   }, []);
+  const openRequests = ()=>{
+    let count=0;
+    myComplaints.forEach((element)=>{
+      if(element.progress == "In progress")
+      {
+        count=count+1;
+      }
+    });
+    return count;
+  };
+
+  const pendingRequests = ()=>{
+    let count=0;
+    myComplaints.forEach((element)=>{
+      if(element.progress == "Pending")
+      {
+        count=count+1;
+      }
+    });
+    return count;
+  };
+
+  const resolvedRequests = ()=>{
+    let count=0;
+    myComplaints.forEach((element)=>{
+      if(element.progress == "Resolved")
+      {
+        count=count+1;
+      }
+    });
+    return count;
+  }
 
   return (
       <div className="flex flex-1 flex-col sm:p-12 overflow-y-scroll py-10">
@@ -31,10 +63,10 @@ const ResidentDashboard = () => {
         </div>
 
         <div className="flex flex-1 md:flex-row flex-wrap justify-center md:justify-between items-center gap-x-3 mt-2 p-4 gap-y-2 mb-4 border-b border-(--social-bg)">
-          <NumberCard header={'Total Requests'} number={2} />
-          <NumberCard header={'Open'} number={1} />
-          <NumberCard header={'Pending'} number={0} />
-          <NumberCard header={'Resolved'} number={1} />
+          <NumberCard header={'Total Requests'} number={myComplaints.length} />
+          <NumberCard header={'Open'} number={openRequests()} />
+          <NumberCard header={'Pending'} number={pendingRequests()} />
+          <NumberCard header={'Resolved'} number={resolvedRequests()} />
         </div>
 
 

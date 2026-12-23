@@ -8,7 +8,7 @@ const PriorityBadge = ({priority}) => {
 
     // const priorityClass = badgeColor.priority;
   return (
-    <div className={`w-[80px] text-center px-2 border rounded-2xl ${badgeColor[priority]} text-white text-sm`}>
+    <div className={`w-[80px] md:w-full text-center px-2 border rounded-2xl ${badgeColor[priority]} text-white text-sm`}>
       {priority}
     </div>
   )

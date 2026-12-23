@@ -9,6 +9,7 @@ const LoginForm = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [googleLoading, setGoogleLoading] = useState(false);
   const { login, setUser, loading } = useAuth();
   const navigate = useNavigate();
 
@@ -26,14 +27,17 @@ const LoginForm = () => {
 
   const handleGoogleSuccess = async(credentialResponse)=>{
     try{
+      setGoogleLoading(true);
       const data = await api.post('/auth/google', {credential: credentialResponse.credential});
 
       // Store token & update auth context just like your normal login
       localStorage.setItem('token', data.token);
       setUser(data.user);
+      setGoogleLoading(false);
       console.log('Logged in user:', data.user);
       navigate('/dashboard', {replace: true});
     } catch(error){
+      setGoogleLoading(false);
       console.error('Google login failed', error.response?.data || error.message);
     }
   }
@@ -63,7 +67,7 @@ const LoginForm = () => {
         </div>
         <div className="flex flex-col">
           <a className="underline text-[16px] text-(--primary)" href="#">Forgot password?</a>
-          <button className="px-3 py-2 rounded-lg bg-(--primary) text-white" type="submit">{loading? 'loading...':'Sign In'}</button>
+          <button className="px-3 py-2 rounded-lg bg-(--primary) text-white" type="submit">{loading || googleLoading? 'loading...':'Sign In'}</button>
         </div>
       </form>
       <p className="text-(--text-h) self-center">Don't have an account? <a className="text-[16px] text-white md:text-(--primary)" href="/register">Register here</a></p>

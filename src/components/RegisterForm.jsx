@@ -13,7 +13,7 @@ const RegisterForm = () => {
   const [floor, setFloor] = useState('');
   const [flat, setFlat] = useState('');
   const [error, setError] = useState('');
-  const { register } = useAuth();
+  const { register, loading } = useAuth();
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -88,7 +88,7 @@ const RegisterForm = () => {
           <button className="px-3 py-2 rounded-lg bg-(--primary) text-white" type="submit">Create account</button>
         </div>
       </form>
-      <p className="self-center text-(--text-h)">Already have an account? <a className="text-[16px] text-white md:text-(--primary)" href="/">SignIn here</a></p>
+      <p className="self-center text-(--text-h)">{loading? 'Registering...':'Already have an account?'} <a className="text-[16px] text-white md:text-(--primary)" href="/">SignIn here</a></p>
     </div>
   );
 }

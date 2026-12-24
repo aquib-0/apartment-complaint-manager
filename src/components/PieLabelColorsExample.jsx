@@ -1,17 +1,6 @@
 import { LabelList, Pie, PieChart, RadialBar, RadialBarChart } from 'recharts';
 import { RechartsDevtools } from '@recharts/devtools';
-
-const data = [
-  { name: 'Total', value: 43, fill: 'gray' },
-  { name: 'Pending', value: 7, fill: 'red' },
-  { name: 'In Progress', value: 0, fill: 'orange' },
-  { name: 'Resolved', value: 36, fill: 'green' },
-  { name: 'Overdue', value: 5, fill: 'purple' },
-];
-
-const rowStyle = { display: 'flex' , justifyContent: 'center', flexWrap: 'wrap', gap: 16, overflow:'visible' };
-const chartStyle = { width: '100%', maxWidth: 400, aspectRatio: 1, overflow: 'visible', };
-const label = {fill: '#fff'};
+import { useComplaint } from '../hooks/useComplaint';
 
 /*
  * In polar charts, `outside` and `end` are away from the sector, and so are the
@@ -19,6 +8,19 @@ const label = {fill: '#fff'};
  * Every other position is on top of the sector.
  */
 export default function PieLabelColorsExample() {
+    const {allComplaints} = useComplaint();
+    const data = [
+    { name: 'Total', value: allComplaints.length, fill: 'gray' },
+    { name: 'Pending', value: 7, fill: 'red' },
+    { name: 'In Progress', value: 0, fill: 'orange' },
+    { name: 'Resolved', value: 36, fill: 'green' },
+    { name: 'Overdue', value: 5, fill: 'purple' },
+  ];
+
+  const rowStyle = { display: 'flex' , justifyContent: 'center', flexWrap: 'wrap', gap: 16, overflow:'visible' };
+  const chartStyle = { width: '100%', maxWidth: 400, aspectRatio: 1, overflow: 'visible', };
+  const label = {fill: '#fff'};
+
   return (
     <div style={rowStyle}>
       <PieChart style={chartStyle} responsive>

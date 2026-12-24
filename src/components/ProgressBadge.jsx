@@ -6,7 +6,7 @@ const ProgressBadge = ({progress}) => {
         "Resolved": 'bg-[var(--color-green-600)]',
     }
   return (
-    <div className={`w-[80px] md:w-full text-center px-2 border rounded-2xl ${progressStatus[progress]} text-white text-sm`}>
+    <div className={`w-[80px] md:w-full text-center px-2 border rounded-2xl ${progressStatus[progress]} text-white text-sm pointer-events-none`}>
       {progress}
     </div>
   )

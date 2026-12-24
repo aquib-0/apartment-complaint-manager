@@ -16,6 +16,7 @@ import NewRequest from './pages/customer/NewRequest';
 
 //Admin pages
 import AdminDashboard from './pages/admin/AdminDashboard';
+import Complaints from './pages/admin/Complaints';
 
 //icons
 import { RxHamburgerMenu } from "react-icons/rx";
@@ -26,7 +27,7 @@ function App() {
   return (
     <>
       {/* <Navbar /> */}
-      <main className='w-screen h-screen flex overflow-x-hidden'>
+      <main className='w-screen h-screen flex overflow-hidden'>
         {
           user !=null? (
           <>
@@ -49,6 +50,7 @@ function App() {
             {/* Admin Routes */}
             <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
               <Route path="/admin" element={<AdminDashboard />} />
+              <Route path="/complaints" element={<Complaints />} />
             </Route>
 
             {/* Shared Authenticated Routes (Both Roles) */}

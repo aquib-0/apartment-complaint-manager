@@ -85,12 +85,15 @@ const ResidentDashboard = () => {
               myComplaints.map((complaint)=>{
               return (
                 <ComplaintCard 
+                key={complaint._id}
+                _id={complaint._id}
                 ticketHeader={complaint.ticketHeader}
                 description={complaint.description}
                 createdAt={complaint.createdAt}
                 priority={complaint.priority}
                 progress={complaint.progress}
                 category={complaint.category}
+                isAdmin={false}
                 />
               )
             })

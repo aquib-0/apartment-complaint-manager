@@ -29,7 +29,7 @@ const AdminDashboard = () => {
         <NumberCard header={loading? "...":"Resolved"} number={resolvedComplaints()} />
         <NumberCard header={loading? "...":"Overdue"} number={overdueComplaints()} />
       </div>
-      <div>
+      <div className="w-full">
         <PieLabelColorsExample />
       </div>
     </div>
